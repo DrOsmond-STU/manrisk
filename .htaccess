@@ -8,6 +8,8 @@ DirectoryIndex index.html
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # Berkas/folder tersembunyi (.git dari Git Deploy, .htaccess, dll.) tidak pernah disajikan; .well-known tetap untuk AutoSSL
+  RewriteRule (^|/)\.(?!well-known/) - [F,L]
   # www -> non-www (satu URL kanonik untuk SEO)
   RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
   RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
